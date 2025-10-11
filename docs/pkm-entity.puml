@@ -1,0 +1,38 @@
+@startuml
+' 配置图表样式（让图表更美观）
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Microsoft YaHei"
+
+' 定义 Note 类（笔记类）
+class Note {
+ - Long id
+ - String title
+ - String content
+ - LocalDateTime createdAt
+ - LocalDateTime updatedAt
+ - Set<Tag> tags
+ --
+ + Note()
+ + Note(title: String, content: String)
+ + addTag(tag: Tag)
+}
+
+' 定义 Tag 类（标签类）
+class Tag {
+ - Long id
+ - String name
+ --
+ + Tag()
+}
+
+' 定义继承关系：TextNote 继承自 Note
+Note <|-- TextNote
+class TextNote {
+ - String summary
+}
+
+' 定义关联关系：Note 和 Tag 是“多对多”关系
+Note "1" *-- "*" Tag : tagged with >
+
+@enduml
